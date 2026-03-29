@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --navy-900: #0a0e27;
+  --navy-800: #0d1330;
+  --cyan-glow: #00f0ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden !important;
+  background: var(--navy-900);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Globe.gl injects a tooltip div — hide any overflow from it */
+.scene-tooltip {
+  pointer-events: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+}
+
+/* Glass panel base */
+@layer components {
+  .glass-panel {
+    @apply bg-navy-800/60 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .glass-panel-dark {
+    @apply bg-navy-900/80 backdrop-blur-xl border border-white/5 rounded-xl;
+  }
+
+  .glow-border {
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.1), inset 0 0 15px rgba(0, 240, 255, 0.05);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+}
+
+/* Mapbox overrides */
+.mapboxgl-ctrl-attrib,
+.mapboxgl-ctrl-logo {
+  display: none !important;
+}
+
+/* Dark map popups */
+.dark-map-popup .mapboxgl-popup-content {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border-radius: 10px;
+}
+.dark-map-popup .mapboxgl-popup-tip {
+  border-top-color: #1e293b !important;
+  border-bottom-color: #1e293b !important;
+}
+.dark-map-popup .mapboxgl-popup-close-button {
+  color: #94a3b8;
+  font-size: 18px;
+  right: 6px;
+  top: 4px;
+  z-index: 10;
+}
+.dark-map-popup .mapboxgl-popup-close-button:hover {
+  color: #fff;
+  background: transparent;
+}
+
+/* Ensure Mapbox popups appear above all UI overlays */
+.mapboxgl-popup {
+  z-index: 9999 !important;
+}
+.mapboxgl-canvas-container {
+  z-index: auto;
+}
+/* Make Mapbox markers always clickable and above map layers */
+.mapboxgl-marker {
+  z-index: 10 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* Pulse animation for risky ship markers */
+@keyframes pulse-risk {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
